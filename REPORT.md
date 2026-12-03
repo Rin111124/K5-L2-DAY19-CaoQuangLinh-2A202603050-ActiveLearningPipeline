@@ -4,18 +4,23 @@ Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu c
 
 ## 1. Dữ liệu
 
-- **Weight khởi tạo** …
-- **Số ảnh test và số box theo từng lớp** (`car`, `truck`, `pedestrian`) …
-- **Cách tôi chọn 20 ảnh vòng 0 và lý do** …
+- **Weight khởi tạo** `yolo26n.pt` (COCO), dùng cho cả ba vòng.
+- **Số ảnh test và số box theo từng lớp** — 30 ảnh, 77 box `car`, 11 box `truck` và 12 box `pedestrian`.
+- **Cách chọn 20 ảnh vòng 0** — Dùng `al.py init --seed 42` để lấy ảnh trải đều các đoạn ghi. Bộ test và vòng 0 dùng gợi ý YOLO26s trước khi người gán nhãn rà soát và duyệt từng ảnh.
 - **Quy ước tôi tự thêm khi gán nhãn** (kèm ID ảnh nếu có) …
 
 ## 2. Kết quả từng phase
 
-Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summary`.
+Bảng lấy từ `results/summary.md`.
 
 **AP50** đo chất lượng phát hiện của từng lớp ở ngưỡng [IoU](docs/GUIDELINE.md#2-cách-vẽ-box) 0,50. **mAP50** là trung bình AP50 của các lớp có nhãn trong bộ test. Dấu `–` nghĩa là chỉ số chưa xác định, chẳng hạn AP50 của một lớp không có nhãn test.
 
-…
+| Model | Ảnh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 0.909 | 0.878 | 0.860 | 0.869 | 0.944 | 0.915 | 0.867 |
+| round0 | 20 | 0.784 | 0.838 | 0.830 | 0.834 | 0.951 | 0.567 | 0.835 |
+| round1 | 35 | 0.902 | 0.863 | 0.880 | 0.871 | 0.954 | 0.815 | 0.936 |
+| round2 | 50 | 0.880 | 0.829 | 0.870 | 0.849 | 0.927 | 0.807 | 0.906 |
 
 ## 3. Từng vòng active learning
 
@@ -23,8 +28,8 @@ Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box t
 
 | Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
 |---|---:|---|---|
-| round1 | … | … | … |
-| round2 | … | … | … |
+| round1 | 15/15 | 65 / 2 / 0 / 4 / 5 | d19_086.jpg, điểm bất định 0.9116. … |
+| round2 | 15/15 | 42 / 1 / 1 / 0 / 4 | d19_093.jpg, điểm bất định 0.8373. … |
 
 Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
 
